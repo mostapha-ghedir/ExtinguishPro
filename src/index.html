@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireForce — نظام إدارة معدات الحريق</title>
+<!-- خطوط محلية: كانت تُحمّل من Google عند كل تشغيل (بطء أو فشل بدون إنترنت) -->
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="css/app.css" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg width="40" height="40" viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="16.5" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/>
+        <circle cx="20" cy="20" r="16.5" fill="none" stroke="url(#logoGaugeGrad)" stroke-width="3" stroke-linecap="round"
+          stroke-dasharray="103.7" stroke-dashoffset="27" transform="rotate(-90 20 20)"/>
+        <defs>
+          <linearGradient id="logoGaugeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3FA66B"/>
+            <stop offset=".55" stop-color="#E0A93C"/>
+            <stop offset="1" stop-color="#E2432B"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="logo-emoji">🔥</span>
+    </div>
+    <div class="logo-text">Fire<span>Force</span></div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">الرئيسية</div>
+    <div class="nav-item active" onclick="showSection('dashboard')">
+      <span class="nav-icon">📊</span> لوحة التحكم
+    </div>
+    <div class="nav-section">الإدارة</div>
+    <div class="nav-item" onclick="showSection('customers')">
+      <span class="nav-icon">👥</span> العملاء
+    </div>
+    <div class="nav-item" onclick="showSection('products')">
+      <span class="nav-icon">🧯</span> المنتجات
+    </div>
+    <div class="nav-item" onclick="showSection('inventory')">
+      <span class="nav-icon">📦</span> المخزون
+    </div>
+    <div class="nav-section">العمليات</div>
+    <div class="nav-item" onclick="showSection('operations')">
+      <span class="nav-icon">⚡</span> العمليات
+    </div>
+    <div class="nav-item" onclick="showSection('invoices')">
+      <span class="nav-icon">🧾</span> تصميم الفاتورة
+    </div>
+    <div class="nav-item" onclick="showSection('serviceRecords')">
+      <span class="nav-icon">🔧</span> سجلات الصيانة
+    </div>
+    <div class="nav-item" onclick="showSection('notifications')">
+      <span class="nav-icon">🔔</span> الإشعارات
+      <span id="notifBadge" class="badge badge-danger" style="display:none;margin-right:auto;font-size:10px;padding:2px 7px"></span>
+    </div>
+    <div class="nav-item" onclick="showSection('events')">
+      <span class="nav-icon">📋</span> سجل الأحداث
+    </div>
+    <div class="nav-item" onclick="showSection('finance')">
+      <span class="nav-icon">💰</span> المالية
+    </div>
+    <div class="nav-item" onclick="showSection('settings')">
+      <span class="nav-icon">⚙️</span> الإعدادات
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-dot" id="healthDot"></div>
+    <span id="connStatus">جاري الاتصال...</span>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <header id="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button id="menuBtn" onclick="toggleSidebar()">☰</button>
+      <div>
+        <div class="topbar-title" id="topbarTitle">لوحة التحكم</div>
+        <div class="topbar-sub" id="topbarSub">مرحباً بك في نظام FireForce</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="healthMonitor" style="font-size:12px;font-weight:600;padding:6px 12px;border-radius:100px;display:inline-flex;align-items:center;gap:6px">
+        <span id="healthDotTop" style="width:8px;height:8px;border-radius:50%;background:var(--gray-light);display:inline-block"></span>
+        <span id="healthText">جاري الفحص...</span>
+      </span>
+      <button class="topbar-btn" onclick="exportData()">📤 تصدير</button>
+      <button class="topbar-btn btn-primary" id="addBtn" onclick="openAddModal()" style="display:none">+ إضافة</button>
+    </div>
+  </header>
+  <div id="dbInfoBar" style="background:var(--dark2);border-top:1px solid rgba(255,255,255,0.05);padding:6px 16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--gray-light);flex-wrap:wrap;gap:6px">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <span>🗄️ <span id="dbName">جاري التحميل...</span></span>
+      <span>💾 <span id="dbSize">—</span></span>
+      <span>📅 آخر نسخة: <span id="lastBackup">—</span></span>
+      <span>📦 عدد النسخ: <span id="backupCount">—</span></span>
+    </div>
+    <button class="btn btn-ghost" onclick="createBackup()" style="font-size:11px;padding:4px 12px">💾 نسخة الآن</button>
+  </div>
+
+  <main id="content">
+    <div class="loading-wrap"><div class="spinner"></div> جاري تحميل البيانات...</div>
+  </main>
+</div>
+
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="js/core.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/customers.js"></script>
+<script src="js/products.js"></script>
+<script src="js/operations.js"></script>
+<script src="js/invoice.js"></script>
+<script src="js/service-records.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/modal-utils.js"></script>
+<script src="js/events.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/notification-actions.js"></script>
+<script src="js/finance.js"></script>
+<script src="js/app.js"></script>
+
+<!-- Expense Modal -->
+<div id="expenseModal" class="modal-overlay" data-persist style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="expenseModalTitle">إضافة مصروف</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="expenseId">
+      <div class="form-group">
+        <label class="form-label">التصنيف</label>
+        <input type="text" id="expenseCategory" class="form-input" list="expenseCats" placeholder="اختر أو اكتب: إيجار، رواتب، كهرباء..." autocomplete="off">
+        <datalist id="expenseCats"><option value="إيجار"><option value="رواتب وأجور"><option value="كهرباء وماء"><option value="هاتف وإنترنت"><option value="نقل ووقود"><option value="صيانة معدات"><option value="ضرائب ورسوم"><option value="تأمين"><option value="مشتريات متفرقة"><option value="أخرى"></datalist>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الوصف (اختياري)</label>
+        <input type="text" id="expenseDescription" class="form-input" placeholder="مثال: إيجار شهر ديسمبر">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">المبلغ</label>
+          <input type="number" id="expenseAmount" class="form-input" step="0.01" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">التاريخ</label>
+          <input type="date" id="expenseDate" class="form-input">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ملاحظات (اختياري)</label>
+        <textarea id="expenseNotes" class="form-textarea" placeholder="ملاحظات إضافية"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+      <button class="btn btn-red" onclick="saveExpense()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

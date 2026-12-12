@@ -1,0 +1,53 @@
+{
+  "name": "extinguisher",
+  "productName": "FireForce",
+  "version": "1.1.0",
+  "description": "My Electron application description",
+  "main": "src/index.js",
+  "private": true,
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "set PATH=%PATH%;%~dp0node_modules\\electron-winstaller\\vendor && electron-forge make",
+    "publish": "electron-forge publish",
+    "lint": "echo \"No linting configured\"",
+    "backend": "cd backend && py -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload",
+    "build:backend": "cd backend && py -m PyInstaller fireforce-backend.spec --distpath dist/backend --workpath build/backend"
+  },
+  "keywords": [],
+  "author": {
+    "name": "Mostapha Ghedir",
+    "email": "black.123sniper@gmail.com"
+  },
+  "license": "MIT",
+  "build": {
+    "appId": "com.fireforce.app.v2",
+    "productName": "FireForce",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "squirrel",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.11.2",
+    "@electron-forge/maker-deb": "^7.11.2",
+    "@electron-forge/maker-rpm": "^7.11.2",
+    "@electron-forge/maker-squirrel": "^7.11.2",
+    "@electron-forge/maker-zip": "^7.11.2",
+    "@electron-forge/plugin-auto-unpack-natives": "^7.11.2",
+    "@electron-forge/plugin-fuses": "^7.11.2",
+    "@electron/fuses": "^1.8.0",
+    "electron": "42.3.0",
+    "electron-winstaller": "5.4.4"
+  }
+}
